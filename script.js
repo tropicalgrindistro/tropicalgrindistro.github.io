@@ -1,34 +1,35 @@
+
 // JANELA COMO COMPRAR
 
-const abrirModal = document.getElementById("abrir-como-comprar");
-const fecharModal = document.getElementById("fechar-modal");
-const modal = document.getElementById("modal-compra");
+document.addEventListener("DOMContentLoaded", function() {
 
-// ABRIR JANELA
+    const abrirModal = document.getElementById("abrir-como-comprar");
+    const fecharModal = document.getElementById("fechar-modal");
+    const modal = document.getElementById("modal-compra");
 
-abrirModal.addEventListener("click", function(event) {
-    event.preventDefault();
-    modal.hidden = false;
-});
+    // ABRIR JANELA
+    abrirModal.addEventListener("click", function(event) {
+        event.preventDefault();
+        modal.classList.add("ativo");
+    });
 
-// FECHAR NO X
+    // FECHAR NO X
+    fecharModal.addEventListener("click", function() {
+        modal.classList.remove("ativo");
+    });
 
-fecharModal.addEventListener("click", function() {
-    modal.hidden = true;
-});
+    // FECHAR AO CLICAR FORA
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.classList.remove("ativo");
+        }
+    });
 
-// FECHAR AO CLICAR FORA
+    // FECHAR COM ESC
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            modal.classList.remove("ativo");
+        }
+    });
 
-modal.addEventListener("click", function(event) {
-    if (event.target === modal) {
-        modal.hidden = true;
-    }
-});
-
-// FECHAR COM ESC
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        modal.hidden = true;
-    }
 });
