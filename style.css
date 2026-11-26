@@ -1458,4 +1458,21 @@ footer {
     .passo {
         gap: 12px;
     }
+   /* TESTE DE VISIBILIDADE DO MODAL */
+
+#modal-compra .modal-conteudo {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 100000 !important;
+    background: #1a1a1a !important;
+    color: #fff !important;
+    min-height: 200px !important;
+}
+
+#modal-compra .modal-conteudo * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
 }
